@@ -25,18 +25,14 @@ return {
           stdin = true,
           timeout_ms = 8000,
         },
-        -- NOTE: Needs gsx installed via: go install github.com/gsxhq/gsx/cmd/gsx@latest
         gsx_fmt = {
-          -- command = "gsx",
           -- NOTE: Needs go-tui cli to be installed
-          command = "tui",
-          args = { "fmt", "$FILENAME" },
+          command = "go",
+          args = { "tool", "tui", "fmt", "$FILENAME" },
           cwd = function(_, ctx)
             return vim.fs.root(ctx.filename, {
-              -- "gsx.toml",
               "go.mod",
               ".git",
-              -- "package.json",
             })
           end,
           stdin = false,
