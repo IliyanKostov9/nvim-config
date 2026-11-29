@@ -27,7 +27,7 @@ modules.options.git.gitsigns = true
 modules.options.helpers["which-key"] = true
 modules.options.helpers["todo-comments"] = true
 modules.options.helpers.undotree = true
-modules.options.helpers.Comment = true
+modules.options.helpers.comment = true
 modules.options.helpers["markdown-preview"] = true
 
 modules.options.themes.kanagawa = true
