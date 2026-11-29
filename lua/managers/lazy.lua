@@ -13,6 +13,7 @@ modules.options.code.debug = true
 
 modules.options.core.telescope = true
 modules.options.core["nvim-java"] = true
+modules.options.core["go-gsx"] = true
 modules.options.core.lspconfig = true
 modules.options.core.conform = true
 modules.options.core.grapple = true

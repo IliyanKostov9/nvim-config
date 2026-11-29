@@ -18,24 +18,18 @@ return {
       require("telescope").setup {
         defaults = {
           dynamic_preview_title = true,
-          --   mappings = {
-          --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
-          --   },
         },
-        -- pickers = {}
         extensions = {
           ["ui-select"] = {
             require("telescope.themes").get_dropdown(),
           },
         },
       }
-      -- Enable Telescope extensions if they are installed
       pcall(require("telescope").load_extension, "fzf")
       pcall(require("telescope").load_extension, "ui-select")
 
       local funcs = require("settings.funcs")
 
-      -- See `:help telescope.builtin`
       local builtin = require("telescope.builtin")
       vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
       vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
@@ -58,7 +52,6 @@ return {
       vim.keymap.set("n", "<leader>f.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
       vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
       vim.keymap.set("n", "<leader>/", function()
-        -- You can pass additional configuration to Telescope to change the theme, layout, etc.
         builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown {
           winblend = 10,
           previewer = false,
@@ -82,9 +75,7 @@ return {
         end)
       end, { desc = "[F]ind and [R]eplace" })
 
-      -- Marks
       vim.keymap.set("n", "<leader>mm", builtin.marks, { desc = "List all [M]arks for [M]om" })
-      -- Jumplist
       vim.keymap.set("n", "<leader>jp", builtin.jumplist, { desc = "List all [J]u[M][P]s" })
       -- Git
       local function check_if_user_in_git(builtin_fn)
@@ -189,7 +180,6 @@ return {
         end
       end, { desc = "[W]orktree [D]elete" })
 
-      --  See `:help telescope.builtin.live_grep()` for information about particular keys
       vim.keymap.set("n", "<leader>s/", function()
         builtin.live_grep {
           grep_open_files = true,
@@ -197,7 +187,6 @@ return {
         }
       end, { desc = "[S]earch [/] in Open Files" })
 
-      -- Shortcut for searching your Neovim configuration files
       vim.keymap.set("n", "<leader>sn", function()
         builtin.find_files { cwd = vim.fn.stdpath("config") }
       end, { desc = "[S]earch [N]eovim files" })
